@@ -1,0 +1,10 @@
+*.exe
+*.o
+*.obj
+*.hex
+*.bin
+*.elf
+*.out
+Debug/
+Release/
+.vscode/

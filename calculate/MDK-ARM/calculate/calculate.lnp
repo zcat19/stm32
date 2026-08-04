@@ -1,0 +1,27 @@
+--cpu Cortex-M0+
+"calculate\startup_stm32g030xx.o"
+"calculate\main.o"
+"calculate\gpio.o"
+"calculate\stm32g0xx_it.o"
+"calculate\stm32g0xx_hal_msp.o"
+"calculate\stm32g0xx_hal_tim.o"
+"calculate\stm32g0xx_hal_tim_ex.o"
+"calculate\stm32g0xx_hal_rcc.o"
+"calculate\stm32g0xx_hal_rcc_ex.o"
+"calculate\stm32g0xx_ll_rcc.o"
+"calculate\stm32g0xx_hal_flash.o"
+"calculate\stm32g0xx_hal_flash_ex.o"
+"calculate\stm32g0xx_hal_gpio.o"
+"calculate\stm32g0xx_hal_dma.o"
+"calculate\stm32g0xx_hal_dma_ex.o"
+"calculate\stm32g0xx_ll_dma.o"
+"calculate\stm32g0xx_hal_pwr.o"
+"calculate\stm32g0xx_hal_pwr_ex.o"
+"calculate\stm32g0xx_hal_cortex.o"
+"calculate\stm32g0xx_hal.o"
+"calculate\stm32g0xx_hal_exti.o"
+"calculate\system_stm32g0xx.o"
+--strict --scatter "calculate\calculate.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "calculate.map" -o calculate\calculate.axf
