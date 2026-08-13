@@ -46,7 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t rx_byte;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -98,7 +98,7 @@ int main(void)
 	
 	printf("SkyStar F407 ready\r\n");
 	
-	
+	HAL_UART_Receive_IT(&huart1,&rx_byte,1);
 	
 //  LED_On();              // 点亮 LED
   /* USER CODE END 2 */
@@ -110,6 +110,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+//		uint8_t ch;
+//    if (HAL_UART_Receive(&huart1, &ch, 1, 10) == HAL_OK)
+//  {
+//      printf("收到: %c\r\n", ch);
+//      if (ch == '1')      LED_On();
+//      else if (ch == '0') LED_Off();
+//  }
+		
+		
    uint8_t key = MatrixKey_GetKey();
       if (key != KEY_NONE)
       {
@@ -166,7 +175,16 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+  {
+	  if (rx_byte != '\r' && rx_byte != '\n')
+		{
+			printf("收到: %c\r\n", rx_byte);
+          if (rx_byte == '1')      LED_On();
+          else if (rx_byte == '0') LED_Off();
+		}
+		 HAL_UART_Receive_IT(&huart1, &rx_byte, 1);
+	}
 /* USER CODE END 4 */
 
 /**
