@@ -1,15 +1,26 @@
 # ===== 下载的资料/工具（体积大，不进仓库）=====
 *.zip
+*.exe
 PDF_*/
 串口调试助手软件*/
 stm32cubef4*/
 
 # ===== Keil 编译产物（每次编译都会重新生成）=====
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.lnp
+*.map
+*.htm
+*.sct
+*.dep
+*.lst
+*.uvguix.*
 hellof407vgt/MDK-ARM/hellof407vgt/
 hellof407vgt/MDK-ARM/DebugConfig/
 hellof407vgt/MDK-ARM/RTE/
-*.uvguix.*
-*.lst
 
 # ===== CMSIS 完整包里工程用不到的部分 =====
 # 工程实际只用 Device/ 和 Include/
