@@ -1,10 +1,22 @@
-*.exe
-*.o
-*.obj
-*.hex
-*.bin
-*.elf
-*.out
-Debug/
-Release/
-.vscode/
+# ===== 下载的资料/工具（体积大，不进仓库）=====
+*.zip
+PDF_*/
+串口调试助手软件*/
+stm32cubef4*/
+
+# ===== Keil 编译产物（每次编译都会重新生成）=====
+hellof407vgt/MDK-ARM/hellof407vgt/
+hellof407vgt/MDK-ARM/DebugConfig/
+hellof407vgt/MDK-ARM/RTE/
+*.uvguix.*
+*.lst
+
+# ===== CMSIS 完整包里工程用不到的部分 =====
+# 工程实际只用 Device/ 和 Include/
+hellof407vgt/Drivers/CMSIS/DSP/
+hellof407vgt/Drivers/CMSIS/Lib/
+hellof407vgt/Drivers/CMSIS/NN/
+hellof407vgt/Drivers/CMSIS/Core_A/
+hellof407vgt/Drivers/CMSIS/RTOS/
+hellof407vgt/Drivers/CMSIS/RTOS2/
+hellof407vgt/Drivers/CMSIS/docs/
